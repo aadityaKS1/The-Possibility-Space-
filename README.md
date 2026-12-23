@@ -1,23 +1,17 @@
 # The Possibility Space
 
-An independent, youth-led initiative where people and perspectives meet through conversations, questions and exploration.
-
-## Identity
-- Primary cobalt blue and white identity based on the TPS conversation emblem.
-- Two-person conversation seal, expressive editorial typography and monospaced details.
-- Restrained motion: floating seal, orbit, animated soundwave, question transitions and scroll reveals.
-- Responsive layout and reduced-motion support.
+An independent English-language podcast and editorial platform for people, stories and perspectives.
 
 ## Run locally
-\`\`\`bash
+```bash
 npm install
+cp .env.example .env.local
 npm run dev
-\`\`\`
+```
 
-## Build
-\`\`\`bash
-npm run build
-npm run preview
-\`\`\`
+Configure the Supabase URL and anon key in `.env.local`, then run the database setup in [supabase/schema.sql](supabase/schema.sql).
 
-Built with React, Vite, Motion and Lucide icons.
+## Platform setup and feature guide
+See [README_PLATFORM.md](README_PLATFORM.md) for the full feature list, Supabase setup, admin access, storage configuration and security notes.
+
+Built with React, Vite, Motion, Lucide and Supabase.
