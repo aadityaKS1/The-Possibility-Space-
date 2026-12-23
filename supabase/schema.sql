@@ -101,6 +101,28 @@ as $$
   select exists (select 1 from public.profiles p where p.id = auth.uid() and p.role in ('admin','editor'));
 $$;
 
+-- Drop existing policies so this schema can be safely re-run.
+drop policy if exists "Profiles can read own record" on public.profiles;
+drop policy if exists "Public can read published episodes" on public.episodes;
+drop policy if exists "Editors manage episodes" on public.episodes;
+drop policy if exists "Public can read guests" on public.guests;
+drop policy if exists "Editors manage guests" on public.guests;
+drop policy if exists "Public can read published articles" on public.articles;
+drop policy if exists "Editors manage articles" on public.articles;
+drop policy if exists "Public can submit guest applications" on public.guest_applications;
+drop policy if exists "Editors manage applications" on public.guest_applications;
+drop policy if exists "Public can submit community messages" on public.community_messages;
+drop policy if exists "Public can read approved community messages" on public.community_messages;
+drop policy if exists "Editors manage community messages" on public.community_messages;
+drop policy if exists "Public can submit contact messages" on public.contact_messages;
+drop policy if exists "Editors read contact messages" on public.contact_messages;
+drop policy if exists "Editors delete contact messages" on public.contact_messages;
+drop policy if exists "Public can view TPS media" on storage.objects;
+drop policy if exists "Editors upload TPS media" on storage.objects;
+drop policy if exists "Editors update TPS media" on storage.objects;
+drop policy if exists "Editors delete TPS media" on storage.objects;
+
+create policy "Profiles can read own record" on public.profiles for select using (id = auth.uid());
 create policy "Public can read published episodes" on public.episodes for select using (published = true or public.is_tps_admin());
 create policy "Editors manage episodes" on public.episodes for all using (public.is_tps_admin()) with check (public.is_tps_admin());
 create policy "Public can read guests" on public.guests for select using (true);
@@ -114,6 +136,7 @@ create policy "Public can read approved community messages" on public.community_
 create policy "Editors manage community messages" on public.community_messages for all using (public.is_tps_admin()) with check (public.is_tps_admin());
 create policy "Public can submit contact messages" on public.contact_messages for insert with check (true);
 create policy "Editors read contact messages" on public.contact_messages for select using (public.is_tps_admin());
+create policy "Editors delete contact messages" on public.contact_messages for delete using (public.is_tps_admin());
 
 insert into storage.buckets (id, name, public) values ('tps-media','tps-media',true) on conflict (id) do nothing;
 create policy "Public can view TPS media" on storage.objects for select using (bucket_id = 'tps-media');
@@ -132,3 +155,21 @@ as $$
   update public.episodes set views = views + 1 where slug = episode_slug and published = true;
 $$;
 grant execute on function public.increment_episode_views(text) to anon, authenticated;
+
+
+-- Query performance for public archive and admin workspace.
+create index if not exists episodes_published_date_idx on public.episodes (published, published_at desc);
+create index if not exists episodes_guest_id_idx on public.episodes (guest_id);
+create index if not exists episodes_category_idx on public.episodes (category);
+create index if not exists guests_created_at_idx on public.guests (created_at desc);
+create index if not exists articles_published_date_idx on public.articles (published, published_at desc);
+create index if not exists guest_applications_created_at_idx on public.guest_applications (created_at desc);
+create index if not exists guest_applications_status_idx on public.guest_applications (status);
+create index if not exists community_messages_approved_date_idx on public.community_messages (approved, created_at desc);
+create index if not exists contact_messages_created_at_idx on public.contact_messages (created_at desc);
+
+-- Explicit table privileges complement row-level security.
+grant select on public.episodes, public.guests, public.articles, public.community_messages to anon, authenticated;
+grant insert on public.guest_applications, public.community_messages, public.contact_messages to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.episodes, public.guests, public.articles,
+  public.guest_applications, public.community_messages, public.contact_messages to authenticated;
