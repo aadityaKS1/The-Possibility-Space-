@@ -12,8 +12,7 @@
     "react": "latest",
     "react-dom": "latest",
     "motion": "latest",
-    "lucide-react": "latest",
-    "@supabase/supabase-js": "^2.49.1"
+    "lucide-react": "latest"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "latest",
