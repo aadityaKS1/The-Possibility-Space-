@@ -125,16 +125,16 @@ function App() {
         <section className="editorial-hero" id="top">
           <div className="hero-grain" />
           <div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" /><div className="hero-orbit hero-orbit-three" />
-          <div className="editorial-hero-top"><span><i /> AN INDEPENDENT SPACE FOR CURIOUS MINDS</span><span>KATHMANDU · OPEN TO THE WORLD</span></div>
+          <div className="editorial-hero-top"><span><i /> AN INDEPENDENT JOURNAL OF PEOPLE & POSSIBILITIES</span><span>BASED IN KATHMANDU · CURIOUS EVERYWHERE</span></div>
           <div className="hero-story">
-            <motion.p className="hero-kicker" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .2 }}>A LISTENING JOURNAL <span>/ ISSUE 001</span></motion.p>
+            <motion.p className="hero-kicker" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .2 }}>PEOPLE · IDEAS · PERSPECTIVES <span>/ NO. 001</span></motion.p>
             <motion.h1 initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: .13 } } }}>
               <motion.span variants={fadeUp}>Before we find</motion.span>
               <motion.span variants={fadeUp}>answers, we <i>listen.</i></motion.span>
               <motion.span className="hero-last-line" variants={fadeUp}>To the <em>stories.</em></motion.span>
             </motion.h1>
             <motion.div className="hero-deck" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .75 }}>
-              <span className="deck-rule" /><p>Every person sees the world from a different place. We collect those voices, follow the details and make room for a better question.</p>
+              <span className="deck-rule" /><p>Stories from everyday life. Conversations with curious people. Questions that deserve a closer look.</p>
             </motion.div>
           </div>
           <motion.div className="story-mic-art" initial={{ opacity: 0, y: 35, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .9, delay: .35, ease: [0.22, 1, .36, 1] }}>
@@ -145,10 +145,10 @@ function App() {
               <div className="mic-icon-wrap"><Mic size={72} strokeWidth={1.15} /></div>
               <div className="mic-wave wave-right"><i /><i /><i /><i /><i /><i /><i /></div>
             </div>
-            <div className="mic-caption"><span className="record-dot" /> LISTENING IS WHERE IT BEGINS</div>
+            <div className="mic-caption"><span className="record-dot" /> A JOURNAL OF LIVED PERSPECTIVES</div>
             <div className="mic-quote"><Quote size={17} /><span>Every voice<br />holds a viewpoint.</span></div>
           </motion.div>
-          <div className="hero-bottom-editorial"><a href="#about"><span>SCROLL TO BEGIN</span><ArrowDown size={17} /></a><span className="hero-issue">VOL. 01 / THE POSSIBILITY EDITION</span><span className="hero-side-index">01 — 05</span></div>
+          <div className="hero-bottom-editorial"><a href="#about"><span>SCROLL TO BEGIN</span><ArrowDown size={17} /></a><span className="hero-issue">THE POSSIBILITY SPACE · EDITION 01</span><span className="hero-side-index">01 — 05</span></div>
         </section>
         <div className="ticker" aria-label="Our approach">
           <div className="ticker-track">
@@ -162,7 +162,7 @@ function App() {
           <div className="intro-aside"><SectionLabel index="01">The starting point</SectionLabel><span className="vertical-note">A DIFFERENT WAY OF LOOKING</span></div>
           <div className="intro-content">
             <Reveal><p className="overline">EVERY PLACE HAS STORIES THAT DESERVE TO BE HEARD.</p></Reveal>
-            <Reveal delay={0.1}><h2>Some work beautifully.<br />Some leave people <span className="text-accent">behind.</span></h2></Reveal>
+            <Reveal delay={0.1}><h2>The world is full of stories<br />we haven't <span className="text-accent">heard yet.</span></h2></Reveal>
             <div className="intro-columns">
               <Reveal><p className="body-large">A student searching for a first opportunity. A shop owner balancing the books after closing. A hostel owner trying to meet new rules while keeping rooms affordable. These stories begin in different places, but each tells us something about how life works.</p></Reveal>
               <Reveal delay={0.12}><p className="body-muted">They are easy to overlook because they happen every day. We want to spend time with the people living these realities: hear what frustrates them, understand what they have already tried and notice the details that numbers can miss. A story is often the beginning of serious research.</p><a className="text-link" href="#explore">Get to know our approach <ArrowUpRight size={16} /></a></Reveal>
@@ -181,7 +181,7 @@ function App() {
         <section className="explore-section section-pad" id="explore">
           <div className="section-heading">
             <SectionLabel index="02">Areas of exploration</SectionLabel>
-            <Reveal><h2>Five ways<br /><i>to look closer.</i></h2></Reveal>
+            <Reveal><h2>A wider view<br /><i>of the world around us.</i></h2></Reveal>
             <p className="heading-note">We start with broad curiosity. These are not boundaries, they are invitations.</p>
           </div>
           <div className="explore-layout">
@@ -203,7 +203,7 @@ function App() {
         </section>
 
         <section className="approach-section section-pad">
-          <div className="approach-heading"><SectionLabel index="03">How we explore</SectionLabel><Reveal><h2>Listen first.<br />Then <span>investigate.</span></h2></Reveal></div>
+          <div className="approach-heading"><SectionLabel index="03">How we explore</SectionLabel><Reveal><h2>Listen closely.<br />Ask <span>carefully.</span></h2></Reveal></div>
           <div className="steps-grid">
             {[
               ['01', 'Conversations', 'We listen, share experiences and bring different viewpoints into the same room.', '↗'],
@@ -226,7 +226,7 @@ function App() {
         </section>
 
         <section className="sessions-section section-pad" id="sessions">
-          <div className="sessions-heading"><div><SectionLabel index="05">Come into the room</SectionLabel><Reveal><h2>Every story<br /><i>needs a listener.</i></h2></Reveal></div><p>We host spaces for people to think out loud, learn from each other and make new connections. You don't need to arrive with answers. Curiosity is enough.</p></div>
+          <div className="sessions-heading"><div><SectionLabel index="05">Come into the room</SectionLabel><Reveal><h2>Good conversations<br /><i>start with curiosity.</i></h2></Reveal></div><p>We bring people together to exchange experiences, question assumptions and explore ideas. Come with a point of view, or simply come ready to listen.</p></div>
           <div className="session-feature">
             <div className="session-visual"><div className="session-grid" /><span className="session-orbit session-orbit-a" /><span className="session-orbit session-orbit-b" /><div className="session-visual-copy"><span>THE POSSIBILITY SPACE</span><strong>SESSION<br /><i>01</i></strong><span>AN OPEN INVITATION TO EXPLORE</span></div><span className="session-cross">+</span></div>
             <div className="session-info"><div className="session-meta"><span>FIRST GATHERING</span><span>COMING INTO FOCUS</span></div><h3>Rethinking the<br />everyday.</h3><p>An open conversation about the problems hiding in plain sight, the systems around us and the possibilities we haven't explored yet.</p><div className="session-tags"><span>Conversation</span><span>Multiple perspectives</span><span>Open to all curious minds</span></div><button className="dark-button" onClick={() => setContactOpen(true)}>Get involved <ArrowUpRight size={16} /></button></div>
