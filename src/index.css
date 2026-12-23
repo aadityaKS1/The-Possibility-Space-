@@ -610,3 +610,18 @@ body { background: #eee9df; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .mic-halo, .mic-wave i, .record-dot { animation: none !important; }
 }
+
+
+/* Official The Possibility Space wordmark */
+.site-header .brand, .site-footer .footer-brand { gap: 12px; }
+.brand-monogram { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border: 1px solid currentColor; color: #f0e8dd; font: italic 17px/1 Georgia,serif; letter-spacing: -2px; transform: rotate(-4deg); }
+.brand-monogram span { color: #e5a4ad; }
+.brand-wordmark { display: block; color: #f0e8dd; font: 500 12px/1.15 Georgia, 'Times New Roman', serif; letter-spacing: -.02em; white-space: nowrap; }
+.brand-wordmark strong { font-size: 15px; font-weight: 700; letter-spacing: -.035em; }
+.site-footer .brand-monogram { color: #f0e8dd; }
+.site-footer .brand-wordmark { color: #f0e8dd; }
+@media (max-width: 560px) {
+  .brand-monogram { width: 34px; height: 34px; flex-basis: 34px; font-size: 15px; }
+  .brand-wordmark { font-size: 11px; }
+  .brand-wordmark strong { font-size: 13px; }
+}
