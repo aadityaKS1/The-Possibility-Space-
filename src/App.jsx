@@ -1,55 +1,18 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowUpRight, ArrowDown, Menu, X } from "lucide-react";
-
-const stories = [
-  {num:"01",kind:"CONVERSATION",title:"Every story changes the picture.",sub:"People and the perspectives they carry.",tone:"story-blue"},
-  {num:"02",kind:"PERSPECTIVE",title:"There is more than one way to see it.",sub:"Ideas shaped by different lives.",tone:"story-paper"},
-  {num:"03",kind:"EXPLORATION",title:"Stay curious about what comes next.",sub:"Questions that take us somewhere new.",tone:"story-ink"}
-];
-function App(){
- const [menu,setMenu]=useState(false);
- return <div className="site" id="top">
-  <header className="header">
-   <a className="brand" href="#top"><img src="/tps-logo.svg" alt="The Possibility Space logo"/></a>
-   <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button>
-   <nav className={menu?"nav-open":""}><a href="#conversations" onClick={()=>setMenu(false)}>Conversations</a><a href="#about" onClick={()=>setMenu(false)}>About</a><a href="#join" onClick={()=>setMenu(false)}>Get involved <ArrowUpRight size={14}/></a></nav>
-  </header>
-  <main>
-   <section className="hero">
-    <div className="hero-top"><span>THE SPACE FOR OPEN MINDS</span><span>EST. WITH CURIOSITY</span></div>
-    <div className="hero-layout">
-     <div className="hero-copy">
-      <motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.7}}>A conversation<br/>can change<br/>your <em>point of view.</em></motion.h1>
-      <motion.p initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{delay:.2,duration:.6}}>People. Stories. Perspectives.</motion.p>
-      <a className="hero-cta" href="#conversations">Step inside <ArrowDown size={16}/></a>
-     </div>
-     <motion.div className="hero-image" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{duration:.9,ease:"easeOut"}}>
-      <img src="/tps-logo.svg" alt="The Possibility Space original conversation logo"/>
-     </motion.div>
-    </div>
-    <div className="hero-bottom"><span>LISTEN WITH CURIOSITY</span><span>THINK BEYOND THE FAMILIAR</span></div>
-   </section>
-
-   <section className="manifesto" id="about">
-    <div className="manifesto-left"><span className="section-index">01</span><h2>Different people.<br/><em>Different worlds.</em></h2></div>
-    <div className="manifesto-right"><p className="manifesto-lead">What happens when we make room for another perspective?</p><p>The Possibility Space brings people together through conversations, shared questions and exploration. We listen to experiences, examine familiar things from new angles and stay open to what might emerge.</p></div>
-   </section>
-
-   <section className="conversations" id="conversations">
-    <div className="section-heading"><div><span className="section-index">02</span><h2>Inside the<br/><em>conversation.</em></h2></div><p>Every person has a perspective worth hearing.</p></div>
-    <div className="story-grid">{stories.map((s,i)=><motion.article className={"story-card "+s.tone} key={s.num} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-50px"}} transition={{duration:.55,delay:i*.1}}><div className="story-card-top"><span>{s.kind}</span><span>{s.num}</span></div><div className="story-art" aria-hidden="true">{i===0?<div className="talk-shape"><span/><span/></div>:i===1?<div className="orbit-art"><i/><i/><i/></div>:<div className="question-art">?</div>}</div><div className="story-card-bottom"><h3>{s.title}</h3><p>{s.sub}</p><span className="story-arrow"><ArrowUpRight size={20}/></span></div></motion.article>)}</div>
-    <p className="coming-note">THE FIRST CONVERSATIONS ARE TAKING SHAPE.</p>
-   </section>
-
-   <section className="belief" id="explore">
-    <div className="belief-image"><img src="/tps-logo.svg" alt="The Possibility Space conversation emblem"/></div>
-    <div className="belief-copy"><span className="section-index">03</span><h2>Stay curious.<br/>Keep <em>listening.</em></h2><p>Not every question needs an immediate answer. Some need time, people and a willingness to look again.</p></div>
-   </section>
-
-   <section className="join" id="join"><span className="section-index">04</span><h2>Bring your<br/><em>point of view.</em></h2><p>There is room for your story, your questions and your perspective.</p><a href="mailto:hello@thepossibilityspace.org">Be part of a conversation <ArrowUpRight size={18}/></a></section>
-  </main>
-  <footer><a href="#top" className="footer-brand">THE POSSIBILITY SPACE</a><a href="#top" className="footer-up">BACK TO TOP ↑</a></footer>
- </div>
-}
+import React,{useState} from "react";
+import {motion} from "motion/react";
+import {ArrowUpRight,ArrowDown,Menu,X,Mic2,Play} from "lucide-react";
+const episodes=[
+{n:"01",tag:"IDENTITY",title:"The stories that make us",desc:"The moments, choices and people that shape who we become.",img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85"},
+{n:"02",tag:"AMBITION",title:"What does a meaningful life look like?",desc:"Different definitions of success, told in people's own words.",img:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85"},
+{n:"03",tag:"CURIOSITY",title:"Questions worth sitting with",desc:"An open-ended exchange about the things we rarely ask.",img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1000&q=85"}];
+function App(){const[open,setOpen]=useState(false);const close=()=>setOpen(false);return <div className="site" id="top">
+<header className="nav-shell"><a className="brand" href="#top"><img src="/tps-logo.svg" alt="The Possibility Space"/></a><button className="nav-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button><nav className={open?"nav-links open":"nav-links"}><a href="#conversations" onClick={close}>Conversations</a><a href="#about" onClick={close}>Our thinking</a><a href="#guests" onClick={close}>Be a guest <ArrowUpRight size={14}/></a></nav></header>
+<main>
+<section className="hero"><div className="hero-kicker"><span><i className="live-dot"/> AN OPEN SPACE FOR CONVERSATION</span><span>KATHMANDU · EVERYWHERE</span></div><div className="hero-grid"><div className="hero-copy"><p className="eyebrow">THE POSSIBILITY SPACE PRESENTS</p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.8}}>There is always<br/>another side<br/>to <em>the story.</em></motion.h1><div className="hero-bottomline"><p>People. Stories. Perspectives.<br/>Conversations that leave room for more.</p><a href="#conversations" className="round-link"><ArrowDown/></a></div></div><motion.div className="hero-visual" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{duration:1}}><img className="hero-photo" src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1400&q=90" alt="Warmly lit podcast recording studio"/><div className="visual-caption"><span>LISTEN A LITTLE CLOSER</span><span className="sound-bars">{Array.from({length:9},(_,i)=><i key={i}/>)}</span></div><div className="visual-stamp"><Mic2 size={20}/><span>TPS<br/>STUDIO</span></div></motion.div></div><div className="hero-foot"><span>NO SCRIPTED ANSWERS</span><span>JUST REAL CONVERSATIONS</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section className="intro-band" id="about"><div className="intro-label"><span>01 / WHY WE TALK</span><span>THE IDEA</span></div><div className="intro-content"><h2>One conversation.<br/><em>A thousand ways to see.</em></h2><div className="intro-text"><p className="intro-lead">We all see the world from where we stand. What happens when we take the time to see it from somewhere else?</p><p>The Possibility Space is an independent conversation platform built around people and the ideas that shape them. We bring different lives, disciplines and perspectives to the same table. No perfect answers. Just honest questions and room to think.</p><a className="text-link" href="#guests">Get to know the space <ArrowUpRight size={16}/></a></div></div></section>
+<section className="episodes" id="conversations"><div className="section-top"><div><span className="section-number">02 / THE CONVERSATIONS</span><h2>People worth<br/><em>hearing.</em></h2></div><p>Every guest brings a world<br/>we haven't seen before.</p></div><div className="episode-grid">{episodes.map((ep,i)=><motion.article className="episode-card" key={ep.n} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.6,delay:i*.12}}><div className="episode-image"><img src={ep.img} alt="Editorial portrait representing a future conversation"/><span className="episode-count">{ep.n}</span><span className="episode-play"><Play size={17} fill="currentColor"/></span></div><div className="episode-meta"><span>{ep.tag}</span><span>COMING SOON</span></div><h3>{ep.title}</h3><p>{ep.desc}</p></motion.article>)}</div><div className="episodes-note"><i className="live-dot"/> OUR FIRST CONVERSATIONS ARE TAKING SHAPE</div></section>
+<section className="manifesto"><div className="manifesto-image"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85" alt="People sharing ideas around a table"/><span>MORE THAN ONE WAY TO SEE THE WORLD.</span></div><div className="manifesto-copy"><span className="section-number">03 / OUR POINT OF VIEW</span><h2>Curiosity has<br/>no <em>one direction.</em></h2><p>We make space for the unexpected connection, the uncomfortable question, the quiet perspective and the story you haven't heard yet.</p><div className="manifesto-signoff">STAY OPEN. STAY CURIOUS.</div></div></section>
+<section className="formats"><div className="formats-head"><span className="section-number">04 / HOW TO EXPLORE</span><h2>Listen in<br/><em>your own way.</em></h2></div><div className="format-list"><a href="#conversations"><span>01</span><div><h3>Watch</h3><p>Full conversations, face to face.</p></div><ArrowUpRight/></a><a href="#conversations"><span>02</span><div><h3>Listen</h3><p>Take the conversation with you.</p></div><ArrowUpRight/></a><a href="#conversations"><span>03</span><div><h3>Read</h3><p>Ideas and moments worth returning to.</p></div><ArrowUpRight/></a></div></section>
+<section className="guest-cta" id="guests"><div className="guest-top"><span>05 / YOUR TURN</span><span>THE TABLE IS OPEN</span></div><div className="guest-main"><div><p className="eyebrow">HAVE A STORY TO TELL?</p><h2>Your perspective<br/>belongs <em>here.</em></h2></div><div className="guest-aside"><p>A life lived, a lesson learned, a question you can't leave alone. We'd love to hear from you.</p><a href="mailto:hello@thepossibilityspace.org?subject=The%20Possibility%20Space%20-%20Be%20a%20guest">Start a conversation <ArrowUpRight/></a></div></div><div className="guest-bottom"><span>THE POSSIBILITY SPACE</span><span>PEOPLE · STORIES · PERSPECTIVES</span></div></section>
+</main><footer className="footer"><a className="footer-logo" href="#top"><img src="/tps-logo.svg" alt="The Possibility Space"/></a><span>Made for the curious.</span><a href="#top" className="back-top">BACK TO TOP ↑</a><small>© {new Date().getFullYear()} THE POSSIBILITY SPACE</small></footer></div>}
 export default App;
