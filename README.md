@@ -2,16 +2,13 @@
 
 An independent English-language podcast and editorial platform for people, stories and perspectives.
 
+## Technology
+- React + Vite frontend
+- Django + Django REST Framework backend
+- PostgreSQL database
+- JWT authentication and Django Admin
+
 ## Run locally
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
-```
+Follow [README_PLATFORM.md](README_PLATFORM.md) for the full setup. Start PostgreSQL and the Django API first, then start the Vite frontend.
 
-Configure the Supabase URL and anon key in `.env.local`, then run the database setup in [supabase/schema.sql](supabase/schema.sql).
-
-## Platform setup and feature guide
-See [README_PLATFORM.md](README_PLATFORM.md) for the full feature list, Supabase setup, admin access, storage configuration and security notes.
-
-Built with React, Vite, Motion, Lucide and Supabase.
+Built with React, Vite, Motion, Lucide, Django and PostgreSQL.
