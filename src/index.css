@@ -101,3 +101,15 @@ button,input,textarea,select{font-size:inherit}
  .topic-list button{font-size:11px}
  .episode-card h3{font-size:27px}
 }
+
+
+/* Motion details and admin application controls */
+@keyframes tps-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.content-page{animation:tps-enter .55s cubic-bezier(.2,.7,.2,1) both}
+.episode-card,.guest-card,.article-card,.form-panel,.admin-stats>div{transition:transform .28s ease,border-color .28s ease,background-color .28s ease}
+.episode-card:hover,.guest-card:hover,.article-card:hover{transform:translateY(-5px)}
+.primary-button,.topic-list button,.nav-links button,.round-link,.explore-grid button{transition:transform .2s ease,background-color .2s ease,color .2s ease,border-color .2s ease}
+.primary-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.status-control{display:flex;flex-direction:column;gap:7px;margin-top:12px;max-width:220px}
+.status-control select{background:#111416;border:1px solid #45494b;color:var(--ink);padding:9px 11px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.content-page{animation:none}.episode-card,.guest-card,.article-card,.form-panel,.admin-stats>div,.primary-button,.topic-list button,.nav-links button,.round-link,.explore-grid button{transition:none}}
