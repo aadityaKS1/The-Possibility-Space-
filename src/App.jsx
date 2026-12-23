@@ -137,16 +137,20 @@ function App() {
               <span className="deck-rule" /><p>Stories from everyday life. Conversations with curious people. Questions that deserve a closer look.</p>
             </motion.div>
           </div>
-          <motion.div className="story-mic-art" initial={{ opacity: 0, y: 35, rotate: 4 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .9, delay: .35, ease: [0.22, 1, .36, 1] }}>
-            <div className="mic-note"><span>FIELD RECORDING / 001</span><AudioLines size={18} /></div>
-            <div className="mic-stage">
-              <div className="mic-halo" />
-              <div className="mic-wave wave-left"><i /><i /><i /><i /><i /><i /><i /></div>
-              <div className="mic-icon-wrap"><Mic size={72} strokeWidth={1.15} /></div>
-              <div className="mic-wave wave-right"><i /><i /><i /><i /><i /><i /><i /></div>
+          <motion.div className="possibility-art" initial={{ opacity: 0, y: 35, rotate: 3 }} animate={{ opacity: 1, y: 0, rotate: 0 }} transition={{ duration: .9, delay: .35, ease: [0.22, 1, .36, 1] }}>
+            <div className="art-label"><span>IDEAS IN PROGRESS</span><span>FIG. 001</span></div>
+            <div className="art-canvas">
+              <motion.div className="art-sun" animate={{ rotate: 360 }} transition={{ duration: 38, repeat: Infinity, ease: "linear" }}><span /></motion.div>
+              <motion.div className="art-orbit-line" animate={{ rotate: -360 }} transition={{ duration: 52, repeat: Infinity, ease: "linear" }} />
+              <motion.div className="art-note art-note-one" animate={{ y: [0, -8, 0], rotate: [-7, -4, -7] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}><span>WHAT IF?</span><strong>Start with<br/>a question.</strong><i>↗</i></motion.div>
+              <motion.div className="art-note art-note-two" animate={{ y: [0, 7, 0], rotate: [6, 3, 6] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}><Lightbulb size={27}/><span>NEW<br/>PERSPECTIVE</span></motion.div>
+              <motion.div className="art-star" animate={{ rotate: [0, 18, 0], scale: [1, 1.08, 1] }} transition={{ duration: 4, repeat: Infinity }}><Sparkles size={34}/></motion.div>
+              <div className="art-pencil"><span /></div>
+              <div className="art-scribble">ideas<br/>become<br/>something.</div>
+              <motion.div className="art-orb" animate={{ y: [0, -12, 0], scale: [1, 1.04, 1] }} transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }} />
+              <div className="art-pin"><Compass size={24}/></div>
             </div>
-            <div className="mic-caption"><span className="record-dot" /> A JOURNAL OF LIVED PERSPECTIVES</div>
-            <div className="mic-quote"><Quote size={17} /><span>Every voice<br />holds a viewpoint.</span></div>
+            <div className="art-caption"><span>COLLECT / CONNECT / CREATE</span><span className="art-caption-mark">✳</span></div>
           </motion.div>
           <div className="hero-bottom-editorial"><a href="#about"><span>SCROLL TO BEGIN</span><ArrowDown size={17} /></a><span className="hero-issue">THE POSSIBILITY SPACE · EDITION 01</span><span className="hero-side-index">01 — 05</span></div>
         </section>
