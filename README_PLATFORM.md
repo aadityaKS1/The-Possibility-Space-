@@ -7,8 +7,8 @@
 - Guest directory and guest profile views
 - Editorial journal
 - Guest application, community message wall and contact forms
-- Quote card generator with PNG download
-- Interactive recording-location explorer
+- Quote card generator with downloadable SVG artwork
+- Illustrative recording-location map, ready for real guest coordinates
 - Supabase-backed content and submissions
 - Private admin workspace with authentication and episode, guest, article, submission and community moderation tools
 
