@@ -122,35 +122,26 @@ function App() {
       </AnimatePresence>
 
       <main>
-        <section className="hero" id="top">
-          <div className="hero-grid" />
-          <div className="hero-copy">
-            <motion.div className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-              <span className="eyebrow-dot" /> AN OPEN SPACE FOR WHAT'S NEXT
-            </motion.div>
-            <motion.h1 initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.12 } } }}>
-              <motion.span variants={fadeUp}>Think beyond</motion.span>
-              <motion.span className="headline-second" variants={fadeUp}>the <i>expected.</i></motion.span>
+        <section className="editorial-hero" id="top">
+          <div className="hero-grain" />
+          <div className="hero-orbit hero-orbit-one" /><div className="hero-orbit hero-orbit-two" /><div className="hero-orbit hero-orbit-three" />
+          <div className="editorial-hero-top"><span><i /> AN INDEPENDENT SPACE FOR CURIOUS MINDS</span><span>KATHMANDU · OPEN TO THE WORLD</span></div>
+          <div className="hero-story">
+            <motion.p className="hero-kicker" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .2 }}>A NOTE ON POSSIBILITY <span>/ 001</span></motion.p>
+            <motion.h1 initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: .13 } } }}>
+              <motion.span variants={fadeUp}>The future</motion.span>
+              <motion.span variants={fadeUp}>is not a <i>given.</i></motion.span>
+              <motion.span className="hero-last-line" variants={fadeUp}>It is a <em>question.</em></motion.span>
             </motion.h1>
-            <motion.div className="hero-bottom" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 0.8 }}>
-              <p>A space for curious minds, diverse perspectives and unexplored possibilities. We bring people together to ask better questions and explore what could be.</p>
-              <a className="round-link" href="#about" aria-label="Discover the Possibility Space"><ArrowDown size={21} /></a>
+            <motion.div className="hero-deck" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .75 }}>
+              <span className="deck-rule" /><p>And the questions worth asking rarely come from one point of view. They begin when people, experiences and ideas meet.</p>
             </motion.div>
           </div>
-
-          <motion.div className="hero-art" initial={{ opacity: 0, scale: 0.82, rotate: -12 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="orbit-core"><span>possibility<br /><b>is a practice</b></span><Asterisk className="core-star" /></div>
-            <span className="orbit-dot dot-one" /><span className="orbit-dot dot-two" /><span className="orbit-dot dot-three" />
-            <span className="art-caption caption-top">CURIOSITY / 001</span>
-            <span className="art-caption caption-bottom">AN OPEN SYSTEM <i>↗</i></span>
+          <motion.div className="hero-art-editorial" initial={{ opacity: 0, scale: .8, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.2, delay: .35, ease: [0.22, 1, .36, 1] }}>
+            <div className="art-sun" /><div className="art-ring ring-a" /><div className="art-ring ring-b" /><div className="art-ring ring-c" /><span className="art-orbit-dot" /><span className="art-label art-label-a">IDEAS IN MOTION</span><span className="art-label art-label-b">EST. BY CURIOSITY</span>
           </motion.div>
-          <div className="hero-side-note">INDEPENDENT THINKING<br />COLLECTIVE EXPLORATION</div>
-          <div className="hero-index"><span>01</span><span className="index-line" /><span>04</span></div>
+          <div className="hero-bottom-editorial"><a href="#about"><span>SCROLL TO BEGIN</span><ArrowDown size={17} /></a><span className="hero-issue">VOL. 01 / THE POSSIBILITY EDITION</span><span className="hero-side-index">01 — 05</span></div>
         </section>
-
         <div className="ticker" aria-label="Our approach">
           <div className="ticker-track">
             {Array.from({ length: 2 }).map((_, i) => <div className="ticker-group" key={i}>
@@ -162,11 +153,11 @@ function App() {
         <section className="intro-section section-pad" id="about">
           <div className="intro-aside"><SectionLabel index="01">The starting point</SectionLabel><span className="vertical-note">A DIFFERENT WAY OF LOOKING</span></div>
           <div className="intro-content">
-            <Reveal><p className="overline">THE WORLD IS FULL OF UNASKED QUESTIONS.</p></Reveal>
-            <Reveal delay={0.1}><h2>Big changes often<br />begin with a <span className="text-accent">better question.</span></h2></Reveal>
+            <Reveal><p className="overline">WE LIVE INSIDE SYSTEMS WE DID NOT DESIGN.</p></Reveal>
+            <Reveal delay={0.1}><h2>Some work beautifully.<br />Some leave people <span className="text-accent">behind.</span></h2></Reveal>
             <div className="intro-columns">
-              <Reveal><p className="body-large">The Possibility Space is a youth-led initiative for people who are curious about how things work, why they work that way, and what might make them better.</p></Reveal>
-              <Reveal delay={0.12}><p className="body-muted">We create room for people from different fields and lived experiences to meet, exchange perspectives, investigate real-world challenges and test new ways of thinking. No single discipline has all the answers. That's why the conversation matters.</p><a className="text-link" href="#explore">Get to know our approach <ArrowUpRight size={16} /></a></Reveal>
+              <Reveal><p className="body-large">A student trying to find an opportunity. A shop owner keeping records by hand. A community working around a problem because nobody has asked why it exists.</p></Reveal>
+              <Reveal delay={0.12}><p className="body-muted">These are ordinary scenes. They rarely make the headlines. Yet inside them are questions about access, design, technology, business and the way we organise everyday life. Before rushing to build an answer, we can slow down, listen closely and understand what is really happening.</p><a className="text-link" href="#explore">Get to know our approach <ArrowUpRight size={16} /></a></Reveal>
             </div>
           </div>
           <div className="intro-stamp"><OrbitalMark /><span>CURIOUS<br />BY NATURE</span></div>
@@ -174,7 +165,7 @@ function App() {
 
         <section className="manifesto">
           <div className="manifesto-top"><span>OUR POINT OF VIEW</span><span>THINK / QUESTION / EXPLORE</span></div>
-          <Reveal><h2>Possibility begins<br />when <span>perspectives</span><br />meet.</h2></Reveal>
+          <Reveal><h2>Not another place<br />to have all the <span>answers.</span><br />A place to ask better ones.</h2></Reveal>
           <div className="manifesto-bottom"><span className="manifesto-symbol"><Plus size={18} /></span><p>Different backgrounds. Honest conversations.<br />Ideas worth exploring.</p><span className="manifesto-number">P / S — 001</span></div>
           <div className="manifesto-orb" />
         </section>
@@ -182,7 +173,7 @@ function App() {
         <section className="explore-section section-pad" id="explore">
           <div className="section-heading">
             <SectionLabel index="02">Areas of exploration</SectionLabel>
-            <Reveal><h2>There is more<br />than one way <i>forward.</i></h2></Reveal>
+            <Reveal><h2>Five windows.<br /><i>Endless questions.</i></h2></Reveal>
             <p className="heading-note">We start with broad curiosity. These are not boundaries, they are invitations.</p>
           </div>
           <div className="explore-layout">
@@ -204,7 +195,7 @@ function App() {
         </section>
 
         <section className="approach-section section-pad">
-          <div className="approach-heading"><SectionLabel index="03">How we explore</SectionLabel><Reveal><h2>From a question<br />to <span>something real.</span></h2></Reveal></div>
+          <div className="approach-heading"><SectionLabel index="03">How we explore</SectionLabel><Reveal><h2>Every good story<br />has a <span>process.</span></h2></Reveal></div>
           <div className="steps-grid">
             {[
               ['01', 'Conversations', 'We listen, share experiences and bring different viewpoints into the same room.', '↗'],
@@ -227,7 +218,7 @@ function App() {
         </section>
 
         <section className="sessions-section section-pad" id="sessions">
-          <div className="sessions-heading"><div><SectionLabel index="05">Come into the room</SectionLabel><Reveal><h2>Good questions<br />deserve <i>good company.</i></h2></Reveal></div><p>We host spaces for people to think out loud, learn from each other and make new connections. You don't need to arrive with answers. Curiosity is enough.</p></div>
+          <div className="sessions-heading"><div><SectionLabel index="05">Come into the room</SectionLabel><Reveal><h2>Good ideas need<br /><i>good company.</i></h2></Reveal></div><p>We host spaces for people to think out loud, learn from each other and make new connections. You don't need to arrive with answers. Curiosity is enough.</p></div>
           <div className="session-feature">
             <div className="session-visual"><div className="session-grid" /><span className="session-orbit session-orbit-a" /><span className="session-orbit session-orbit-b" /><div className="session-visual-copy"><span>THE POSSIBILITY SPACE</span><strong>SESSION<br /><i>01</i></strong><span>AN OPEN INVITATION TO EXPLORE</span></div><span className="session-cross">+</span></div>
             <div className="session-info"><div className="session-meta"><span>FIRST GATHERING</span><span>COMING INTO FOCUS</span></div><h3>Rethinking the<br />everyday.</h3><p>An open conversation about the problems hiding in plain sight, the systems around us and the possibilities we haven't explored yet.</p><div className="session-tags"><span>Conversation</span><span>Multiple perspectives</span><span>Open to all curious minds</span></div><button className="dark-button" onClick={() => setContactOpen(true)}>Get involved <ArrowUpRight size={16} /></button></div>
@@ -237,7 +228,7 @@ function App() {
 
         <section className="closing-section">
           <div className="closing-pattern"><span /><span /><span /><span /></div>
-          <div className="closing-content"><span className="closing-kicker"><Sparkles size={15} /> YOUR PERSPECTIVE BELONGS HERE</span><h2>Curiosity is where<br /><i>possibilities</i> begin.</h2><p>Bring a question. Share an experience. Meet someone who sees things differently. Let's find out what we can make possible.</p><button className="closing-button" onClick={() => setContactOpen(true)}>Find your place in the space <ArrowUpRight size={18} /></button></div>
+          <div className="closing-content"><span className="closing-kicker"><Sparkles size={15} /> YOUR PERSPECTIVE BELONGS HERE</span><h2>The next idea<br />could begin <i>with you.</i></h2><p>Bring a question. Share an experience. Meet someone who sees things differently. Let's find out what we can make possible.</p><button className="closing-button" onClick={() => setContactOpen(true)}>Find your place in the space <ArrowUpRight size={18} /></button></div>
           <div className="closing-foot"><span>THE NEXT CHAPTER IS OPEN.</span><span>MAKE ROOM FOR WHAT'S POSSIBLE.</span></div>
         </section>
       </main>
