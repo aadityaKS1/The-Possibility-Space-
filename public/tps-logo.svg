@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<rect width="1000" height="1000" fill="#fff"/>
+<defs><path id="arc" d="M 155,525 A 345,345 0 0 1 845,525"/></defs>
+<text fill="#2448a5" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="3"><textPath href="#arc" startOffset="50%" text-anchor="middle">THE POSSIBILITY</textPath></text>
+<g fill="none" stroke="#2448a5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+<path d="M385 455 C380 420 393 390 423 386 C450 382 468 404 467 435 C466 462 447 481 424 482 C403 482 389 470 385 455Z"/>
+<path d="M416 482 L406 512 M407 512 C365 504 337 525 337 566 C336 609 351 666 366 708 C373 730 397 739 438 738 L505 733 C520 731 533 719 535 704 L542 676 L573 704 C584 714 600 716 610 708 C621 700 619 682 617 666 L605 602 C601 582 590 573 571 577 L498 594 L467 533"/>
+<path d="M470 535 L520 586 L583 542 L600 565 L522 631 C511 640 495 635 489 622"/>
+<path d="M614 708 L620 751 C622 765 636 774 650 770 C663 766 666 755 663 740 L655 677"/>
+<path d="M614 708 C625 719 640 721 655 713"/>
+<path d="M535 704 L540 666"/>
+<path d="M618 455 C614 420 628 391 658 387 C686 383 704 404 703 435 C702 462 683 481 660 482 C639 482 623 470 618 455Z"/>
+<path d="M650 482 L660 512 M660 512 C702 504 730 525 730 566 C731 609 716 666 701 708 C694 730 670 739 629 738 L562 733 C547 731 534 719 532 704 L525 676 L494 704 C483 714 467 716 457 708 C446 700 448 682 450 666 L462 602 C466 582 477 573 496 577 L569 594 L600 533"/>
+<path d="M525 676 L520 666"/>
+<path d="M535 704 C524 719 509 721 494 713"/>
+</g>
+<g fill="#2448a5"><path d="M150 630l10 24 24 10-24 10-10 24-10-24-24-10 24-10z"/><path d="M850 630l10 24 24 10-24 10-10 24-10-24-24-10 24-10z"/></g>
+<text x="500" y="850" text-anchor="middle" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="3" fill="#2448a5">SPACE</text>
+</svg>
