@@ -1,50 +1,113 @@
-import { useState } from 'react'
-import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Lightbulb, Menu, Plus, ScanSearch, Sparkles, Users, FlaskConical, X, Mic, AudioLines, Headphones, Quote } from 'lucide-react'
+import React, { useEffect, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowDown, ArrowUpRight, AudioLines, Mic2, Headphones, Radio, MoveUpRight, Plus, Menu, X, CircleHelp, NotebookPen, ScanEye, Sparkles, Send, Disc3, Volume2 } from "lucide-react";
 
-const stages = [
- {n:'01',title:'Notice',line:'Start with what is happening around us.',body:'Pay attention to everyday friction, overlooked experiences and questions people are already carrying.',icon:ScanSearch,color:'lime'},
- {n:'02',title:'Gather',line:'Put different perspectives in the same room.',body:'Bring together people with different skills, backgrounds and lived experiences to see a challenge from more than one side.',icon:Users,color:'coral'},
- {n:'03',title:'Try',line:'Turn a promising thought into a small experiment.',body:'Test ideas in the real world, learn from the result and decide what deserves another step.',icon:FlaskConical,color:'mint'}
-]
-const questions=['What have we stopped questioning?','Who experiences this problem differently?','What could we try before building a solution?']
+const questions = [
+  "Why do we accept the way things are?",
+  "Who gets left out when a system works?",
+  "What can a stranger notice that we cannot?",
+  "What would change if we started by listening?",
+  "Which small problem is hiding a bigger possibility?"
+];
+const modes = [
+  { n:"01", title:"Conversations", desc:"Unfiltered exchanges with people whose stories, work and ways of seeing the world deserve a microphone.", icon:Mic2, tag:"LISTEN CLOSELY" },
+  { n:"02", title:"Exploration sessions", desc:"Small groups gather around a real question. We examine it from different angles before reaching for answers.", icon:CircleHelp, tag:"THINK TOGETHER" },
+  { n:"03", title:"Field explorations", desc:"We step into businesses, communities and institutions to understand how things actually happen.", icon:ScanEye, tag:"LOOK AGAIN" },
+  { n:"04", title:"Experiments", desc:"Promising thoughts leave the room. We test assumptions, learn from people and see what holds up.", icon:AudioLines, tag:"TRY SOMETHING" }
+];
+const principles = [
+  ["Curiosity before conclusions","A better question can change the direction of an entire conversation."],
+  ["Different minds, different realities","The same situation looks different from every place someone stands."],
+  ["Observe before assuming","We want to understand what is happening, not invent a problem to solve."],
+  ["Experiment over endless discussion","When something feels promising, we take it into the real world."]
+];
 
-function Float({className,children,duration=5,delay=0}){return <motion.div className={className} animate={{y:[0,-12,0],rotate:[-3,2,-3]}} transition={{duration,delay,repeat:Infinity,ease:'easeInOut'}}>{children}</motion.div>}
+function FloatingMic(){
+ return <motion.div className="mic-orbit" animate={{y:[0,-13,0],rotate:[-5,4,-5]}} transition={{duration:7,repeat:Infinity,ease:"easeInOut"}}>
+   <div className="mic-ring ring-one"/><div className="mic-ring ring-two"/>
+   <div className="mic-body"><Mic2 size={92} strokeWidth={1.15}/></div>
+   <motion.span className="orbit-dot" animate={{rotate:360}} transition={{duration:18,repeat:Infinity,ease:"linear"}}><span/></motion.span>
+   <div className="mic-caption">VOICE / 001</div>
+ </motion.div>
+}
+function Waveform(){return <div className="waveform" aria-hidden="true">{Array.from({length:39},(_,i)=><motion.i key={i} animate={{scaleY:[.22,.5+Math.random()*.8,.25]}} transition={{duration:1.1+i%6*.17,repeat:Infinity,repeatType:"mirror",delay:i*.025}}/>)}</div>}
+function Header(){
+ const [open,setOpen]=useState(false);
+ return <header className="site-header">
+   <a className="brand" href="#top"><span className="brand-mark">p.</span><span>THE POSSIBILITY<br/>SPACE</span></a>
+   <nav className={open?"nav-open":""}><a href="#why" onClick={()=>setOpen(false)}>WHY WE EXIST</a><a href="#explore" onClick={()=>setOpen(false)}>THE PRACTICE</a><a href="#questions" onClick={()=>setOpen(false)}>QUESTIONS</a><a href="#join" onClick={()=>setOpen(false)}>GET INVOLVED <ArrowUpRight size={13}/></a></nav>
+   <button className="menu-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button>
+ </header>
+}
 function App(){
- const [active,setActive]=useState(0),[question,setQuestion]=useState(0),[menu,setMenu]=useState(false),[join,setJoin]=useState(false)
- const {scrollYProgress}=useScroll(),progress=useSpring(scrollYProgress,{stiffness:100,damping:30})
- const send=e=>{e.preventDefault();const d=new FormData(e.currentTarget);const body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nInterest: ${d.get('interest')}\n\n${d.get('message')}`);window.location.href='mailto:?subject='+encodeURIComponent('A note for The Possibility Space')+'&body='+body}
- return <div className="site-shell">
- <motion.div className="scroll-progress" style={{scaleX:progress}}/>
- <header className="site-header"><a className="brand" href="#home"><span className="brand-mark">P<span>.</span>S</span><span>The Possibility<br/><b>Space</b></span></a><nav className="desktop-nav"><a href="#why">Why we're here</a><a href="#how">How it works</a><a href="#gather">Gatherings</a></nav><button className="header-cta" onClick={()=>setJoin(true)}>Step inside <ArrowUpRight size={16}/></button><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button></header>
- <AnimatePresence>{menu&&<motion.nav className="mobile-menu" initial={{opacity:0,y:-10}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-10}}>{[['Why we’re here','why'],['How it works','how'],['Gatherings','gather']].map(([l,id])=><a href={'#'+id} onClick={()=>setMenu(false)}>{l}<ArrowUpRight size={17}/></a>)}<button onClick={()=>{setMenu(false);setJoin(true)}}>Step inside ↗</button></motion.nav>}</AnimatePresence>
- <main>
- <section className="hero" id="home"><div className="hero-noise"/><div className="hero-topline"><span><i/> AN OPEN SPACE FOR WHAT COULD BE</span><span>KATHMANDU, NEPAL · OPEN TO EVERYWHERE</span></div>
- <div className="hero-copy"><p className="eyebrow">PEOPLE / QUESTIONS / POSSIBILITIES</p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{duration:.8}}>Make room<br/>for <em>what's</em><br/><span>possible.</span></motion.h1><p className="hero-deck">A place to notice things, meet different minds and explore ideas that could make a difference.</p><a className="hero-link" href="#why">Get a feel for the space <span><ArrowDown size={17}/></span></a></div>
- <div className="listening-studio" aria-label="Illustration of listening and conversation">
-   <div className="studio-meta"><span>LISTENING ROOM / 001</span><span>PRESS PLAY ON POSSIBILITY</span></div>
-   <div className="studio-scene">
-    <div className="studio-backdrop"/>
-    <motion.div className="studio-record" animate={{rotate:360}} transition={{duration:32,repeat:Infinity,ease:'linear'}}><span/><i/></motion.div>
-    <motion.div className="studio-mic" animate={{y:[0,-7,0]}} transition={{duration:4.2,repeat:Infinity,ease:'easeInOut'}}><div className="mic-head"><span/><span/><span/><span/><span/></div><div className="mic-stem"/><div className="mic-base"/></motion.div>
-    <div className="studio-wave wave-a">{[0,1,2,3,4,5,6,7,8].map((n)=><i key={n} style={{'--i':n}}/>)}</div>
-    <div className="studio-wave wave-b">{[0,1,2,3,4,5,6,7,8].map((n)=><i key={n} style={{'--i':n}}/>)}</div>
-    <motion.div className="studio-note note-quote" animate={{y:[0,-5,0]}} transition={{duration:5,repeat:Infinity,ease:'easeInOut'}}><Quote size={17}/><strong>Every voice<br/>opens a door.</strong><span>A THOUGHT WORTH HEARING</span></motion.div>
-    <motion.div className="studio-note note-headphones" animate={{y:[0,5,0]}} transition={{duration:6,repeat:Infinity,ease:'easeInOut'}}><Headphones size={30}/><span>LISTEN<br/>WITH CURIOSITY</span></motion.div>
-    <div className="studio-spark">✳</div>
-    <div className="studio-floor"/>
-   </div>
-   <div className="studio-foot"><span><i/> RECORDING IDEAS, NOT JUST SOUND</span><AudioLines size={18}/></div>
-  </div>
- <div className="hero-bottom"><span>LESS CERTAINTY. MORE CURIOSITY.</span><span>SCROLL TO EXPLORE ↓</span></div></section>
- <section className="statement" id="why"><div className="section-index"><span>01 / THE REASON</span><Asterisk size={19}/></div><div className="statement-content"><p className="mini-label">THE WORLD IS FULL OF THINGS WORTH LOOKING AT AGAIN.</p><h2>We see a problem.<br/>We hear a story.<br/>We wonder <i>what else?</i></h2><p className="statement-copy">The Possibility Space brings curious people together to look beyond the obvious. We explore real situations, exchange perspectives and make space for ideas that are still taking shape.</p></div><div className="statement-side">NOT A CLUB WITH A FIXED ANSWER.<br/>A SPACE THAT STARTS WITH A BETTER QUESTION.</div><div className="statement-shape"><Plus size={58}/></div></section>
- <section className="method" id="how"><div className="method-heading"><div className="section-index"><span>02 / THE PRACTICE</span><Asterisk size={19}/></div><h2>Curiosity needs<br/><i>a way forward.</i></h2><p>Every exploration can start small. Here's how we move from noticing something to learning what might work.</p></div><div className="stage-layout"><div className="stage-tabs">{stages.map((s,i)=><button className={active===i?'stage-tab active':'stage-tab'} onClick={()=>setActive(i)} key={s.n}><span>{s.n}</span><strong>{s.title}</strong><ArrowUpRight size={18}/></button>)}</div><div className={'stage-panel '+stages[active].color}><div className="stage-panel-top"><span>THE PROCESS / {stages[active].n}</span><span>MOVE AT THE SPEED OF LEARNING</span></div><AnimatePresence mode="wait"><motion.div key={active} className="stage-panel-body" initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-12}}><div className="stage-icon">{(()=>{const Icon=stages[active].icon;return <Icon size={45} strokeWidth={1.3}/>})()}</div><h3>{stages[active].line}</h3><p>{stages[active].body}</p></motion.div></AnimatePresence><div className="stage-panel-foot"><span>NOTICE → GATHER → TRY</span><span>0{active+1} / 03</span></div></div></div></section>
- <section className="question-lab"><div className="question-lab-head"><span>03 / A QUESTION TO TAKE WITH YOU</span><span>THE THINKING CORNER <Asterisk size={15}/></span></div><div className="question-lab-content"><div className="question-count">Q. 0{question+1}</div><AnimatePresence mode="wait"><motion.h2 key={question} initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-18}}>{questions[question]}</motion.h2></AnimatePresence><button onClick={()=>setQuestion((question+1)%questions.length)}>Turn the question <span><ArrowRight size={18}/></span></button></div><div className="question-decoration">?</div></section>
- <section className="gather" id="gather"><div className="section-index"><span>04 / IN REAL LIFE</span><Asterisk size={19}/></div><div className="gather-grid"><div><p className="mini-label">GOOD THINGS HAPPEN WHEN MINDS MEET.</p><h2>Bring your<br/>curiosity.<br/><i>We'll bring a room.</i></h2></div><div className="gather-copy"><div className="gather-art"><div className="gather-circle circle-one"/><div className="gather-circle circle-two"/><div className="gather-circle circle-three"/><span>ROOM<br/>TO THINK</span><Plus size={34}/></div><p>Our gatherings are open spaces for people from different fields and experiences. We talk, question, sketch, disagree and explore what could come next.</p><button className="join-button" onClick={()=>setJoin(true)}>Be part of a gathering <ArrowUpRight size={18}/></button></div></div></section>
- <section className="final-call"><div className="final-spark"><Sparkles size={34}/></div><p>YOU DON'T NEED A PERFECT IDEA TO BEGIN.</p><h2>Just bring<br/>a point of <i>view.</i></h2><button onClick={()=>setJoin(true)}>Find your place <ArrowUpRight size={18}/></button><span className="final-note">THE POSSIBILITY SPACE · OPEN BY DESIGN</span></section>
- </main>
- <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">P<span>.</span>S</span><span>The Possibility<br/><b>Space</b></span></a><p>A space for people, questions<br/>and things yet to be imagined.</p><div className="footer-links"><a href="#why">Why we're here</a><a href="#how">How it works</a><a href="#gather">Gatherings</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} THE POSSIBILITY SPACE</span><a href="#home">BACK TO THE TOP ↑</a></div></footer>
- <AnimatePresence>{join&&<motion.div className="modal-backdrop" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onMouseDown={e=>{if(e.target===e.currentTarget)setJoin(false)}}><motion.div className="join-modal" initial={{opacity:0,y:22,scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:18}} role="dialog" aria-modal="true" aria-labelledby="join-title"><button className="modal-close" onClick={()=>setJoin(false)} aria-label="Close"><X/></button><p className="mini-label">COME AS YOU ARE</p><h2 id="join-title">There's room<br/>for <i>your point of view.</i></h2><p>Tell us a little about yourself and what you'd like to explore.</p><form onSubmit={send}><label>Name<input name="name" required placeholder="Your name"/></label><label>Email<input name="email" type="email" required placeholder="you@example.com"/></label><label>What brings you here?<select name="interest"><option>I'd like to join a gathering</option><option>I have a question to explore</option><option>I'd like to collaborate</option><option>I'd like to help make things happen</option></select></label><label>Your note<textarea name="message" rows="3" required placeholder="A thought, an idea, or simply hello..."/></label><button className="join-submit" type="submit">Send a note <ArrowUpRight size={17}/></button></form><small>YOUR EMAIL APP WILL OPEN SO YOU CAN REVIEW AND SEND.</small></motion.div></motion.div>}</AnimatePresence>
+ const [q,setQ]=useState(0);
+ const [email,setEmail]=useState("");
+ const [sent,setSent]=useState(false);
+ const {scrollYProgress}=useScroll();
+ const rotate=useTransform(scrollYProgress,[0,1],[0,180]);
+ useEffect(()=>{const t=setInterval(()=>setQ(v=>(v+1)%questions.length),4200);return()=>clearInterval(t)},[]);
+ return <div id="top">
+  <div className="grain"/>
+  <Header/>
+  <main>
+   <section className="hero">
+    <div className="hero-kicker"><span className="live-dot"/> AN OPEN SPACE FOR WHAT'S NEXT <span className="kicker-line"/></div>
+    <div className="hero-grid">
+     <div className="hero-copy">
+      <h1>What if<br/>we <em>asked</em><br/>a little <span className="underline-word">more?</span></h1>
+      <p className="hero-sub">A space for people, questions, and things that haven't happened yet.</p>
+      <div className="hero-actions"><a className="round-link" href="#why">STEP INSIDE <ArrowDown size={16}/></a><span className="tiny-note">INDEPENDENT · YOUTH-LED · OPEN-ENDED</span></div>
+     </div>
+     <div className="hero-art">
+      <div className="art-topline"><span>FIELD RECORDING / 00:01</span><span>FIG. A</span></div>
+      <FloatingMic/>
+      <div className="headphone-float"><motion.div animate={{rotate:[8,-8,8],y:[0,8,0]}} transition={{duration:6,repeat:Infinity}}><Headphones size={66} strokeWidth={1.2}/></motion.div></div>
+      <div className="question-sticker">?</div>
+      <div className="art-bottom"><Waveform/><span>LISTEN FOR THE UNEXPECTED</span></div>
+     </div>
+    </div>
+    <div className="hero-bottom"><span>01 — A DIFFERENT WAY OF LOOKING</span><motion.div style={{rotate}} className="asterisk">✳</motion.div><span>SCROLL TO EXPLORE <ArrowDown size={12}/></span></div>
+   </section>
+
+   <section className="ticker" aria-label="Our approach"><div className="ticker-track">{Array.from({length:4},(_,i)=><span key={i}>NOTICE <b>✳</b> QUESTION <b>✳</b> GATHER <b>✳</b> EXPLORE <b>✳</b> EXPERIMENT <b>✳</b> REFLECT <b>✳</b></span>)}</div></section>
+
+   <section className="manifesto section-pad" id="why">
+    <div className="section-label"><span>01 / THE REASON</span><span>A PAUSE IN THE USUAL</span></div>
+    <div className="manifesto-grid">
+     <h2>Some things<br/>feel <em>normal</em><br/>only because<br/>we stopped<br/><span className="stroke-text">questioning.</span></h2>
+     <div className="manifesto-body"><div className="scribble">✳</div><p className="lead">Every day, people encounter problems they have learned to accept. Businesses run in familiar ways. Communities work around old systems. Individuals follow paths already laid out.</p><p>And somewhere in all that routine, possibilities go unnoticed. The Possibility Space exists to create a pause: a reason to look again, listen differently, and wonder what else could be true.</p><a className="text-link" href="#explore">HOW WE EXPLORE <ArrowUpRight size={15}/></a></div>
+    </div>
+   </section>
+
+   <section className="question-section" id="questions">
+    <div className="question-top"><span>02 / QUESTIONS WE'RE CARRYING</span><span>NO ANSWER REQUIRED</span></div>
+    <div className="question-content"><div className="question-mark">“</div><div className="question-display" key={q}><motion.h2 initial={{opacity:0,y:25,rotate:1}} animate={{opacity:1,y:0,rotate:0}} transition={{duration:.65,ease:[.2,.8,.2,1]}}>{questions[q]}</motion.h2></div></div>
+    <div className="question-bottom"><div className="question-count">0{q+1} <span>/ 0{questions.length}</span></div><div className="question-controls"><button onClick={()=>setQ(v=>(v+questions.length-1)%questions.length)} aria-label="Previous question">←</button><button onClick={()=>setQ(v=>(v+1)%questions.length)} aria-label="Next question">→</button></div><span className="mono">LET IT SIT WITH YOU.</span></div>
+   </section>
+
+   <section className="explore section-pad" id="explore">
+    <div className="section-label"><span>03 / INSIDE THE SPACE</span><span>WAYS OF BEING CURIOUS</span></div>
+    <div className="explore-heading"><h2>Curiosity has<br/><em>many forms.</em></h2><p>There isn't one format for discovery. We create different ways for people to meet, notice, question and try.</p></div>
+    <div className="mode-list">{modes.map((m,i)=>{const Icon=m.icon;return <motion.article className="mode-row" key={m.n} initial={{opacity:0,y:35}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-70px"}} transition={{duration:.6,delay:i*.08}}><span className="mode-number">{m.n}</span><div className="mode-icon"><Icon size={29} strokeWidth={1.35}/></div><div className="mode-copy"><span>{m.tag}</span><h3>{m.title}</h3><p>{m.desc}</p></div><ArrowUpRight className="mode-arrow"/></motion.article>})}</div>
+   </section>
+
+   <section className="method">
+    <div className="method-left"><span className="section-label-light">04 / OUR WAY OF WORKING</span><h2>Stay with<br/>the <em>question.</em></h2><p>We don't force every exploration towards a neat ending. We stay curious, stay close to reality, and let the next step emerge from what we learn.</p><div className="notebook"><NotebookPen size={24}/><span>NOTES FROM THE FIELD</span><span className="notebook-lines">///////</span></div></div>
+    <div className="method-right">{["Notice","Question","Gather","Explore","Experiment","Reflect"].map((s,i)=><motion.div className="method-step" key={s} initial={{opacity:0,x:35}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:i*.1}}><span>0{i+1}</span><b>{s}</b><Plus size={15}/></motion.div>)}</div>
+   </section>
+
+   <section className="principles section-pad">
+    <div className="section-label"><span>05 / WHAT WE BELIEVE</span><span>OUR COMPASS, NOT A RULEBOOK</span></div>
+    <div className="principles-grid"><h2>Keep the<br/><em>mind open.</em></h2><div className="principle-list">{principles.map((p,i)=><div className="principle" key={p[0]}><span>0{i+1}</span><div><h3>{p[0]}</h3><p>{p[1]}</p></div></div>)}</div></div>
+   </section>
+
+   <section className="join" id="join">
+    <div className="join-decoration"><motion.div animate={{rotate:360}} transition={{duration:45,repeat:Infinity,ease:"linear"}}><Disc3 size={170} strokeWidth={.7}/></motion.div><div className="join-mic"><Radio size={48} strokeWidth={1}/></div></div>
+    <div className="join-content"><span className="section-label-light">06 / THERE'S ROOM FOR YOU</span><h2>Bring a question.<br/><em>Leave with more.</em></h2><p>You don't need expertise, a polished idea, or a plan. Just a willingness to listen, contribute and explore.</p><a href="mailto:hello@thepossibilityspace.org" className="join-button">START A CONVERSATION <ArrowUpRight size={17}/></a></div>
+    <div className="join-side-note">MAKE ROOM FOR<br/>WHAT'S POSSIBLE.</div>
+   </section>
+  </main>
+  <footer><a className="brand footer-brand" href="#top"><span className="brand-mark">p.</span><span>THE POSSIBILITY<br/>SPACE</span></a><div className="footer-line">INDEPENDENT THOUGHT. SHARED CURIOSITY.</div><a href="#top" className="back-top">BACK TO TOP ↑</a><div className="copyright">© {new Date().getFullYear()} THE POSSIBILITY SPACE</div></footer>
  </div>
 }
-export default App
+export default App;
