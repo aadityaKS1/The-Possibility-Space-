@@ -39,12 +39,14 @@ class ArticleViewSet(ReadOnlyOrAdmin):
 class GuestApplicationViewSet(viewsets.ModelViewSet):
     queryset = GuestApplication.objects.all().order_by("-created_at")
     serializer_class = GuestApplicationSerializer
+    def perform_create(self, serializer): serializer.save(status="new")
     def get_permissions(self):
         return [permissions.AllowAny()] if self.action == "create" else [permissions.IsAdminUser()]
 
 class CommunityMessageViewSet(viewsets.ModelViewSet):
     queryset = CommunityMessage.objects.all().order_by("-created_at")
     serializer_class = CommunityMessageSerializer
+    def perform_create(self, serializer): serializer.save(approved=False)
     def get_queryset(self):
         qs = super().get_queryset()
         return qs if self.request.user.is_staff else qs.filter(approved=True)
