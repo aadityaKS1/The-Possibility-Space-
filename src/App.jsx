@@ -11,7 +11,7 @@ function App(){
  const [menu,setMenu]=useState(false);
  return <div className="site" id="top">
   <header className="header">
-   <a className="brand" href="#top"><img src="/tps-original-logo.webp" alt="The Possibility Space logo"/></a>
+   <a className="brand" href="#top"><img src="/tps-logo.svg" alt="The Possibility Space logo"/></a>
    <button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle navigation">{menu?<X/>:<Menu/>}</button>
    <nav className={menu?"nav-open":""}><a href="#conversations" onClick={()=>setMenu(false)}>Conversations</a><a href="#about" onClick={()=>setMenu(false)}>About</a><a href="#join" onClick={()=>setMenu(false)}>Get involved <ArrowUpRight size={14}/></a></nav>
   </header>
@@ -25,7 +25,7 @@ function App(){
       <a className="hero-cta" href="#conversations">Step inside <ArrowDown size={16}/></a>
      </div>
      <motion.div className="hero-image" initial={{opacity:0,scale:.97}} animate={{opacity:1,scale:1}} transition={{duration:.9,ease:"easeOut"}}>
-      <img src="/tps-original-logo.webp" alt="The Possibility Space original conversation logo"/>
+      <img src="/tps-logo.svg" alt="The Possibility Space original conversation logo"/>
      </motion.div>
     </div>
     <div className="hero-bottom"><span>LISTEN WITH CURIOSITY</span><span>THINK BEYOND THE FAMILIAR</span></div>
@@ -43,7 +43,7 @@ function App(){
    </section>
 
    <section className="belief" id="explore">
-    <div className="belief-image"><img src="/tps-original-logo.webp" alt="The Possibility Space conversation emblem"/></div>
+    <div className="belief-image"><img src="/tps-logo.svg" alt="The Possibility Space conversation emblem"/></div>
     <div className="belief-copy"><span className="section-index">03</span><h2>Stay curious.<br/>Keep <em>listening.</em></h2><p>Not every question needs an immediate answer. Some need time, people and a willingness to look again.</p></div>
    </section>
 
