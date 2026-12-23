@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useState} from "react";
 import {motion} from "motion/react";
-import {ArrowUpRight,ArrowDown,ArrowLeft,Search,Menu,X,Mic2,Play,Headphones,Globe2,Quote,Send,Instagram, Youtube,Mail,LogIn,LogOut,Plus,Trash2,ExternalLink,Download,CheckCircle2,Clock3,MapPin,BookOpen,Users,Settings,Filter} from "lucide-react";
+import {ArrowUpRight,ArrowDown,ArrowLeft,Pencil,Search,Menu,X,Mic2,Play,Headphones,Globe2,Quote,Send,Instagram, Youtube,Mail,LogIn,LogOut,Plus,Trash2,ExternalLink,Download,CheckCircle2,Clock3,MapPin,BookOpen,Users,Settings,Filter} from "lucide-react";
 import {hasSupabase,supabase} from "./lib/supabase";
 
 const sampleEpisodes=[
