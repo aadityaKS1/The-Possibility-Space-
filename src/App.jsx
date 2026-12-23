@@ -100,8 +100,8 @@ function App() {
       <motion.div className="scroll-progress" style={{ scaleX }} />
       <header className="site-header">
         <a href="#top" className="brand" aria-label="The Possibility Space home" onClick={closeMenu}>
-          <OrbitalMark small />
-          <span>the possibility<br /><strong>space</strong></span>
+          <span className="brand-monogram" aria-hidden="true">P<span>.</span>S</span>
+          <span className="brand-wordmark">The Possibility<br /><strong>Space</strong></span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navItems.map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}
@@ -242,7 +242,7 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a href="#top" className="footer-brand"><OrbitalMark small /><span>the possibility<br /><b>space</b></span></a>
+        <a href="#top" className="footer-brand"><span className="brand-monogram footer-monogram" aria-hidden="true">P<span>.</span>S</span><span className="brand-wordmark">The Possibility<br /><strong>Space</strong></span></a>
         <p>An open space for people, stories<br />and different perspectives.</p>
         <div className="footer-links"><a href="#about">About</a><a href="#explore">Explore</a><a href="#sessions">Sessions</a><button onClick={() => setContactOpen(true)}>Contact</button></div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} THE POSSIBILITY SPACE</span><span>MADE FOR THE CURIOUS <Asterisk size={13} /></span><a href="#top">BACK TO TOP ↑</a></div>
