@@ -13,10 +13,10 @@ class ArticleSerializer(serializers.ModelSerializer):
     class Meta: model = Article; fields = "__all__"
 
 class GuestApplicationSerializer(serializers.ModelSerializer):
-    class Meta: model = GuestApplication; fields = "__all__"; read_only_fields = ("status", "created_at")
+    class Meta: model = GuestApplication; fields = "__all__"; read_only_fields = ("created_at",)
 
 class CommunityMessageSerializer(serializers.ModelSerializer):
-    class Meta: model = CommunityMessage; fields = "__all__"; read_only_fields = ("approved", "created_at")
+    class Meta: model = CommunityMessage; fields = "__all__"; read_only_fields = ("created_at",)
 
 class ContactMessageSerializer(serializers.ModelSerializer):
     class Meta: model = ContactMessage; fields = "__all__"; read_only_fields = ("created_at",)
