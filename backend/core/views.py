@@ -8,7 +8,7 @@ from .serializers import GuestSerializer, EpisodeSerializer, ArticleSerializer, 
 
 class ReadOnlyOrAdmin(viewsets.ModelViewSet):
     def get_permissions(self):
-        if self.action in ("list", "retrieve"):
+        if self.action in ("list", "retrieve", "view"):
             return [permissions.AllowAny()]
         return [permissions.IsAdminUser()]
 
