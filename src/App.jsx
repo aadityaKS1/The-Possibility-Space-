@@ -91,8 +91,8 @@ function App() {
     const message = data.get('message')
     const subject = encodeURIComponent('Hello from The Possibility Space')
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInterested in: ${interest}\n\n${message}`)
-    setFormStatus('Your email app is opening with your message.')
-    window.location.href = `mailto:hello@thepossibility.space?subject=${subject}&body=${body}`
+    setFormStatus('Your email app is opening. Review and send the message there.')
+    window.location.href = `mailto:?subject=${subject}&body=${body}`
   }
 
   return (
