@@ -124,3 +124,11 @@ create policy "Editors delete TPS media" on storage.objects for delete using (bu
 -- After creating your first account, promote it from the SQL editor:
 -- insert into public.profiles (id, display_name, role)
 -- select id, 'TPS Admin', 'admin' from auth.users where email = 'YOUR_EMAIL';
+
+-- Public-safe view counter. The browser can call this RPC without update permission.
+create or replace function public.increment_episode_views(episode_slug text)
+returns void language sql security definer set search_path = public
+as $$
+  update public.episodes set views = views + 1 where slug = episode_slug and published = true;
+$$;
+grant execute on function public.increment_episode_views(text) to anon, authenticated;
